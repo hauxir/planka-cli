@@ -5,8 +5,8 @@ import click
 from rich.console import Console
 from rich.table import Table
 
-from app import config
-from app.client import PlankaClient
+from planka_cli import config
+from planka_cli.client import PlankaClient
 
 console = Console()
 
