@@ -48,7 +48,9 @@ planka logout
 Environment variables override the config file:
 - `PLANKA_URL` - Server URL
 - `PLANKA_TOKEN` - Access token
-- `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` - Cloudflare Access service token, for a server behind [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/). Sent as headers with every request. Set both or neither.
+- `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` - Cloudflare Access [service token](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/), for machines without a browser. Sent as headers with every request. Set both or neither.
+
+If the server is behind [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/applications/non-http/cloudflared-authentication/) and no service token is set, the CLI signs you in with [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (`brew install cloudflared`): the first request opens your browser to log in, and the token is reused until it expires.
 
 ## Commands
 
